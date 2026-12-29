@@ -144,62 +144,70 @@ static class Verse2
         g.Sway(y => Chance(y / 9, (int)slice) > .72f ? (Chance(y / 9, (int)slice + 40) - .5f) * 26 : 0);
     }
 
-    // ため息 雲になる
-    public static void Chimney(Stage s, float b)
+    // ため息 雲になる. One sigh each, and up it goes.
+    public static void Sighs(Stage s, float b)
     {
         var g = s.Canvas;
-        g.Ramp(0, 125, "vpoy");
-        Hills(g, 60, 128, 30, 'u', 130);
-        g.Rect(0, 124, 240, 11, 'K');
-
-        // The house in section, so the sigh can be followed upstairs
-        g.Box(34, 62, 108, 64, 'W');
-        g.Poly('k', At(24, 64), At(88, 24), At(153, 64));
-        g.Poly('r', At(28, 63), At(88, 26), At(149, 63));
-        g.Rect(37, 65, 102, 58, 'P');
-        g.Polka(0, 0, 14, 0, 'p');
-        g.Rect(37, 118, 102, 5, 'c');
-        Couch(g, 40, 62, 56);
-
-        var path = new[] { At(74, 92), At(112, 84), At(120, 60), At(120, 22) };
-        for (var pass = 0; pass < 2; pass++)
-        {
-            g.Hose(At(98, 84), At(120, 84), At(120, 64), pass == 0 ? 6 : 5, pass == 0 ? 'k' : 'E', rim: '\0');
-            g.Rect(114 + pass, 24, 13 - pass * 2, 42, pass == 0 ? 'k' : 'E');
-        }
-        g.Rect(112, 20, 17, 6, 'k');
-        g.Rect(113, 21, 15, 4, 'e');
-        g.Poly('k', At(90, 76), At(99, 78), At(99, 91), At(90, 93));
-
-        var breath = b < 1.2f ? Ease(0, .5f, b) : 1 - Ease(1.2f, 2, b);
-        new Elder { Who = 'a', Eyes = b < .5f ? "sad" : "shut", Mouth = b is > .5f and < 2 ? "sigh" : "sad", Look = At(4, 0), Slump = 1 - .5f * breath }
-            .Draw(g, 66, 112);
+        g.Ramp(0, 118, "vpoy");
+        Hills(g, 60, 122, 34, 'u', 130);
+        g.Rect(0, 112, 240, 23, 'K');
+        g.Rect(0, 112, 240, 1, 'k');
+        Couch(g, 14, 72, 212);
 
         for (var i = 0; i < 3; i++)
         {
-            // Out it goes, a lump in the pipe
-            var t = b - .5f - new[] { 0, 4, 5 }[i];
+            // In, out, and a look at what has come of it
+            var t = b - .5f - i * .5f;
+            var again = b - 4.5f - i * .5f;
+            var breath = Ease(-.5f, 0, t) * (1 - Ease(0, 1, t)) + Ease(-.5f, 0, again) * (1 - Ease(0, 1, again));
+            var blow = t is > 0 and < 1.2f || again is > 0 and < 1.2f;
+            var amazed = b > 7;
+            new Elder
+            {
+                Who = "abc"[i], Slump = .9f - .5f * breath, Eyes = amazed ? "wide" : blow || t < 0 ? "shut" : "sad", Mouth = amazed ? "ah" : blow ? "sigh" : "sad",
+                Look = At(blow ? 3 : 0, amazed ? -2 : 0), Hat = amazed ? 3 * Mathf.Exp(-(b - 7) * 3) : 0
+            }.Draw(g, 58 + i * 62, 114);
+        }
+
+        for (var i = 0; i < 3; i++)
+        {
+            var x = 58 + i * 62;
+            var t = b - .5f - i * .5f;
             if (t < 0) continue;
-            if (t < 1.2f)
-            {
-                var u = t / 1.2f * 3;
-                var k = Mathf.Min((int)u, 2);
-                var p = Vector2.Lerp(path[k], path[k + 1], u - k);
-                g.Ball(p.x, p.y, u < .8f ? 4 : 8, u < .8f ? 'w' : 'e');
-            }
-            else
-            {
-                var up = t - 1.2f;
-                var grow = Pop(0, .7f, up);
-                var x = 120 + (i * 28 + 20) * Out(0, 3, up) + 5 * Wave(b * .25f + i * .3f);
-                var y = 24 + i * 25 * Out(0, 2, up) - 4 * Hop(b * .5f + i * .3f);
-                Cloud(g, x, y + 12, (18 - i * 3) * grow, 'w', 'e', 'k');
-                if (grow > .8f)
-                {
-                    g.Cel("petal.face", x + 2, y + 3);
-                    if (i > 0) g.Print("ふわ", x + 38, y - 4, 'w', "kv", true);
-                }
-            }
+            var again = b - 4.5f - i * .5f;
+            var bob = 2 * Wave(b * .5f + i * .3f);
+            var home = At(x + 12, 28 + bob);
+            Breath(g, At(x + 10, 92), home, t);
+            Breath(g, At(x + 10, 92), home, again);
+
+            // 雲になる: the lot of it turns into a cloud on the word.
+            var born = t - 1.5f;
+            if (born <= 0) continue;
+            var size = 14 * Pop(0, .5f, born) + 4 * Pop(1.1f, 1.6f, again);
+            Props.Burst(g, home.x, home.y, born * 1.4f, 30, 'w', 12, 2);
+            Cloud(g, home.x, home.y + size * .8f, size, 'w', 'e', 'k');
+            if (born > .25f) g.Cel("petal.face", home.x + 1, home.y + 1);
+        }
+        for (var i = 0; i < 3; i++)
+        {
+            var t = b - .5f - i * .5f;
+            if (t is > 0 and < 1.4f) g.Print("はぁ", 58 + i * 62 - 8, 38 - 5 * Out(0, .8f, t), 'w', "kv", true);
+        }
+    }
+
+    // Puffs from the lips up past the brim of the hat, swelling on the way
+    static void Breath(Canvas g, Vector2 lips, Vector2 end, float t)
+    {
+        for (var i = 0; i < 4; i++)
+        {
+            var u = Ramp(i * .24f, .9f + i * .24f, t);
+            if (u <= 0 || u >= 1) continue;
+            var bend = At(lips.x + 26, lips.y - 14);
+            var p = Vector2.Lerp(Vector2.Lerp(lips, bend, u), Vector2.Lerp(bend, end, u), u);
+            var r = 1.5f + 4.5f * u;
+            g.Disc(p.x - r * .8f, p.y + r * .3f, r * .7f + 1, 'k');
+            g.Ball(p.x, p.y, r, 'w');
+            g.Disc(p.x - r * .8f, p.y + r * .3f, r * .7f, 'w');
         }
     }
 

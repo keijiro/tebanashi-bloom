@@ -65,7 +65,7 @@ sealed class Storyboard
         // Verse 2
         new(224, Verse2.Book, new(98, 119, "kp"), Wipe.Halftone, .8f),
         new(232, Verse2.Sulk, new(120, 119, "k"), Wipe.PushLeft, .5f),
-        new(240, Verse2.Chimney, new(120, 121, "k"), Wipe.Blinds, .5f),
+        new(240, Verse2.Sighs, new(120, 121, "k"), Wipe.Blinds, .5f),
         new(248, Verse2.Platform, new(120, 119, "k"), Wipe.PushUp, .5f),
 
         // Pre-chorus 2

@@ -86,6 +86,37 @@ kwwwwk.
 kwwwwk.
 .kkkk..
 
+[note.big 6 8]
+.....kk.....
+....kwwk....
+....kwwwk...
+....kwwwwk..
+....kwwkwwk.
+....kwwkkwk.
+....kwwkkwk.
+....kwwkwk..
+..kkkwwkk...
+.kwwwwwk....
+kwwwwwwk....
+kwwwwwwk....
+.kwwwwk.....
+..kkkk......
+
+[note.pair 7 7]
+.....kkkkkkkkk.
+....kwwwwwwwwwk
+....kwwwwwwwwwk
+....kwwwwwwwwwk
+....kwwkkkkkwwk
+....kwwk...kwwk
+....kwwk...kwwk
+..kkkwwk.kkkwwk
+.kwwwwwkkwwwwwk
+kwwwwwwkwwwwwwk
+kwwwwwwkwwwwwwk
+.kwwwwk.kwwwwk.
+..kkkk...kkkk..
+
 [heart 5 5]
 ..kk...kk..
 .krrk.krrk.

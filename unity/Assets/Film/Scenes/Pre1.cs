@@ -6,8 +6,131 @@ namespace Bloom {
 
 static class Pre1
 {
-    // 一本 二本 指を はなして
+    // 一本 二本 指を はなして. Her own view of it: two hands, a stick, and a
+    // long way down.
     public static void Fingers(Stage s, float b)
+    {
+        if (b >= 12)
+        {
+            LetGo(s, b - 12);
+            return;
+        }
+        var g = s.Canvas;
+        Ground(g, b);
+
+        const float Y = 72;
+        // One, two, and then the rest of them until a single one is left.
+        // From the thumb outward; the last finger never gets its turn.
+        var left = new[] { 9, .5f, 4, 8, 8.5f };
+        var right = new[] { 11, 9.5f, 10, 10.5f, 99 };
+        var free = Out(9.2f, 9.9f, b);
+        var cling = b > 11 ? Mathf.Round(Wave(b * 6)) : 0;
+        var (l, r) = (At(62 - 3 * free, Y - 15 * free + 2 * free * Wave(b)), At(178 + cling, Y));
+
+        Thumb(g, l, -1, b - left[0], false);
+        Thumb(g, r, 1, b - right[0], false);
+        g.Rect(0, Y - 6, 240, 13, 'k');
+        g.Rect(0, Y - 5, 240, 11, 'C');
+        g.Rect(0, Y - 4, 240, 2, 'f');
+        g.Rect(0, Y + 2, 240, 4, 'c');
+        for (var i = 0; i < 7; i++) g.Rect(i * 41 - 12, Y - 1 + i % 2, 13, 1, 'c');
+        Grip(g, l, -1, b, left);
+        Grip(g, r, 1, b, right);
+    }
+
+    // The town from straight above, without outlines to keep it far away
+    static void Ground(Canvas g, float b)
+    {
+        var shift = b * 14;
+        var first = Mathf.FloorToInt(-shift / 48) - 1;
+        for (var i = first; i < first + 8; i++)
+            for (var j = 0; j < 4; j++)
+            {
+                var seed = i * 4 + j;
+                var (x, y) = (i * 48 + shift, j * 38 - 8);
+                g.Rect(x, y, 48, 38, "MGYM"[(int)(Chance(seed, 1) * 4)]);
+                g.Rect(x, y, 48, 3, 'W');
+                g.Rect(x, y, 3, 38, 'W');
+                for (var k = 0; k < 2; k++)
+                {
+                    // A roof is two slopes and a chimney. A tree is a dot.
+                    var (u, v) = (x + 7 + k * 21, y + 8 + 10 * Chance(seed, k + 2));
+                    if (Chance(seed, k + 4) < .4f) g.Disc(u + 7, v + 7, 5, 'm');
+                    else
+                    {
+                        var tone = (int)(Chance(seed, k + 6) * 4);
+                        g.Rect(u, v, 15, 7, "PVSF"[tone]);
+                        g.Rect(u, v + 7, 15, 7, "pvso"[tone]);
+                        g.Rect(u + 10, v + 2, 3, 3, 'w');
+                    }
+                }
+            }
+        for (var i = 0; i < 5; i++)
+        {
+            // Clouds in between, for the height
+            var x = Mathf.Repeat(i * 71 + b * 34, 320) - 40;
+            var y = 12 + i * 53 % 116;
+            g.Oval(x, y + 2, 20, 7, 'S');
+            g.Oval(x, y, 20, 7, 'w');
+            g.Disc(x - 6, y - 4, 7, 'w');
+            g.Disc(x + 6, y - 3, 6, 'w');
+        }
+        for (var i = 0; i < 7; i++)
+            g.Rect(Mathf.Repeat(b * (90 + 40 * Chance(i)) + Chance(i, 1) * 300, 300) - 40, 6 + i * 19, 18 + 14 * Chance(i, 2), 1, 'w');
+    }
+
+    // The back of a hand on the stick, or over it, with the arm from below.
+    // The side points from the thumb to the little finger.
+    static void Grip(Canvas g, Vector2 at, int side, float b, float[] onsets)
+    {
+        Vector2 On(float u, float v) => at + At(side * u, v);
+        Thumb(g, at, side, b - onsets[0], true);
+        for (var pass = 0; pass < 2; pass++)
+        {
+            var (grow, ink) = pass == 0 ? (1, 'k') : (0, 'f');
+            g.Poly(ink, On(-15 - grow, -2), On(16 + grow, -2), On(15 + grow, 14), On(11 + grow, 32), On(-10 - grow, 32), On(-15 - grow, 14));
+            for (var i = 0; i < 4; i++)
+            {
+                var t = b - onsets[i + 1];
+                var up = Pop(0, .4f, t);
+                var u = i * 8 - 11.5f;
+                // Bent over the stick, or straight with some life in it
+                var spread = (i - 1.2f) * 2.4f + 1.5f * Wave(b * .75f + i * .2f) * Ramp(.4f, 1, t);
+                var tip = On(u + spread * up, Mathf.Lerp(-8, -new[] { 29, 33, 30, 23 }[i], up));
+                g.Hose(On(u, 0), (On(u, 0) + tip) / 2, tip, 3 + grow, ink, rim: '\0');
+                if (pass == 0) continue;
+                if (up > .6f)
+                {
+                    g.Rect(tip.x - 1, tip.y - 2, 4, 5, 'P');
+                    g.Rect(tip.x - 1, tip.y - 2, 1, 2, 'w');
+                }
+                else g.Rect(tip.x - 2, tip.y - 2, 5, 2, 'F');
+            }
+        }
+        for (var i = 0; i < 4; i++) g.Rect(On(i * 8 - 11.5f, 0).x - 1, at.y + 1, 3, 1, 'F');
+
+        // The sleeve
+        g.Poly('k', On(-14, 23), On(15, 23), On(38, 80), On(-6, 80));
+        g.Poly('v', On(-13, 24), On(14, 24), On(36, 80), On(-4, 80));
+        g.Poly('K', On(-13, 24), On(14, 24), On(15, 28), On(-12, 28));
+
+        for (var i = 0; i < 4; i++)
+        {
+            var tip = On(i * 8 - 11.5f + (i - 1.2f) * 2.4f, -new[] { 29, 33, 30, 23 }[i]);
+            Props.Burst(g, tip.x, tip.y, (b - onsets[i + 1]) * 1.4f, 17, 'w', 9, 2);
+        }
+    }
+
+    // It holds on from below, out of sight.
+    static void Thumb(Canvas g, Vector2 at, int side, float t, bool above)
+    {
+        if (t > 0 != above) return;
+        var tip = Vector2.LerpUnclamped(At(-side * 16, 3), At(-side * 27, 1), Pop(0, .4f, t));
+        g.Hose(at + At(-side * 9, 18), at + At(-side * 19, 13), at + tip, 3, 'f');
+    }
+
+    // The same thing from the outside. It looks smaller from here.
+    static void LetGo(Stage s, float b)
     {
         var g = s.Canvas;
         g.Fill('P');
@@ -19,56 +142,20 @@ static class Pre1
             var x = 260 - Mathf.Repeat(b * (90 + 40 * Chance(i)) + Chance(i, 1) * 300, 300);
             g.Rect(x, 8 + i * 14, 18 + 14 * Chance(i, 2), 1, 'w');
         }
+        Props.Burst(g, 120, 78, b * .9f, 120, 'w', 18, 3);
 
-        // Which finger is up next: one, two, and then all the others.
-        float Lift(int i) => i switch { 0 => 0, 7 => 4, _ => 7.6f + i * .5f };
-        var free = Ease(12, 13, b);
-        var last = b < 4 ? -1 : b < 8 ? 1 : Wave(b * .5f);
-
+        var free = Pop(0, .5f, b);
+        var shiver = Mathf.Round(Wave(b * 4)) * Ramp(.5f, 1, b);
         var layer = g.Layer();
         s.Canvas = layer;
         new Witch
         {
-            Eyes = b < 4 ? "open" : b > 12 ? "wide" : "half", Mouth = "wavy", Brow = b > 12 ? "worry" : null,
-            Look = At(last * 2, 2), Left = At(-9, 10), Right = At(9, 10), Hat = free * 2, Bare = false
+            Riding = true, Eyes = "wide", Mouth = "wavy", Brow = "worry", Look = At(Mathf.Round(Wave(b * .5f)), 1), Hat = 4 * Mathf.Exp(-b * 3),
+            Left = Vector2.LerpUnclamped(At(-8, 9), At(-18, -5 + shiver), free), Right = Vector2.LerpUnclamped(At(8, 9), At(18, -5 - shiver), free),
+            LeftFoot = At(-4 + shiver, 20), RightFoot = At(4 + shiver, 20), Sag = 1, Wag = 2 * Wave(b * 2)
         }.Draw(s, 60, 42);
         s.Canvas = g;
-        g.Paste(layer.Twice(), 120, 84, 120, 78 + 2 * Wave(b * .5f));
-
-        // A grown-up amount of broomstick
-        g.Rect(0, 101, 240, 13, 'k');
-        g.Rect(0, 102, 240, 11, 'C');
-        g.Rect(0, 103, 240, 2, 'f');
-        g.Rect(0, 109, 240, 4, 'c');
-        for (var i = 0; i < 6; i++) g.Rect(250 - Mathf.Repeat(b * 60 + i * 47, 280), 106, 12, 1, 'c');
-
-        for (var side = -1; side <= 1; side += 2)
-        {
-            var shake = b > 12 ? Mathf.Round(Wave(b * 6)) : 0;
-            var (hx, hy) = (120 + side * 72, 99 - 18 * free + shake);
-            g.Hose(At(120 + side * 26, 98), At(120 + side * 44, 112 - 20 * free), At(hx - side * 14, hy - 1), 7, 'v');
-            g.Oval(hx, hy, 22, 10, 'k');
-            g.Oval(hx, hy, 21, 9, 'f');
-            for (var j = 0; j < 4; j++)
-            {
-                var i = side < 0 ? j : 4 + j;
-                var t = b - Lift(i);
-                var up = Pop(0, .5f, t);
-                var x = hx - 15 + j * 10;
-                var wiggle = t > 0 ? 2.5f * Wave(b * 1.5f + i * .2f) * Ramp(.4f, 1, t) : 0;
-                // Curled over the stick, or standing up with a face of its own
-                var tip = At(x + wiggle, hy + Mathf.Lerp(12, -27, up));
-                g.Hose(At(x, hy), At(x, (hy + tip.y) / 2), tip, 4, 'f');
-                if (t < .15f) g.Rect(x - 2, tip.y - 1, 5, 4, 'P');
-                else
-                {
-                    g.Dot((int)tip.x - 2, (int)tip.y, 'k');
-                    g.Dot((int)tip.x + 2, (int)tip.y, 'k');
-                    g.Rect(tip.x - 1, tip.y + 2, 3, 1, 'r');
-                }
-                Props.Burst(g, tip.x, tip.y, t * 1.4f, 15, 'w', 7, 1);
-            }
-        }
+        g.Paste(layer.Twice(), 120, 84, 120, 80 + 2 * Wave(b * .5f), 1, 1, .05f * Wave(b * .5f));
     }
 
     // こわい？ まさか

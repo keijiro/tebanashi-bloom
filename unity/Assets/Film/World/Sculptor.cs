@@ -105,35 +105,51 @@ static class Sculptor
     {
         var (hair, face) = (art["elder." + who + ".hair"], art["elder.face"]);
         const int Middle = 16;
-        var head = new Voxels(hair.Width, hair.Height, Middle * 2, Pivot(hair, Middle));
-        for (var row = 1; row < hair.Height; row++)
+        // Short hair ends above the jaw, and the face goes on without it.
+        var height = Mathf.Max(hair.Height, hair.PivotY - face.PivotY + face.Height);
+        var head = new Voxels(hair.Width, height, Middle * 2, new Vector3(hair.PivotX, height - hair.PivotY, Middle));
+        for (var row = 1; row < height; row++)
         {
-            var (a, b) = (0, hair.Width);
-            while (a < b && hair.Dots[row * hair.Width + a] is 0 or (byte)'k') a++;
-            while (b > a && hair.Dots[row * hair.Width + b - 1] is 0 or (byte)'k') b--;
+            var up = hair.PivotY - row;
+            var (a, b) = Span(hair, up);
+            var jaw = a == b && up > 0;
+            if (jaw) (a, b) = Span(face, up);
             if (a == b) continue;
 
-            var up = hair.PivotY - row;
-            var deep = Mathf.Min(13, (b - a) * .42f);
+            var deep = jaw ? 13 : Mathf.Min(13, (b - a) * .42f);
             for (var i = a; i < b; i++)
             {
-                var u = Mathf.Abs(i + .5f - hair.PivotX) / ((b - a) * .5f + .5f);
+                var u = Mathf.Abs(i + .5f) / ((b - a) * .5f + .5f);
                 var n = Mathf.Max(2, Mathf.RoundToInt(deep * Mathf.Pow(1 - Mathf.Pow(Mathf.Min(u, 1), 3), 1 / 3f)));
-                var y = hair.Height - 1 - row;
-                for (var z = up > 0 ? -n : 2; z < n; z++) head[i, y, Middle + z] = '1';
+                var (x, y) = (i + hair.PivotX, height - 1 - row);
+                for (var z = up > 0 ? -n : 2; z < n; z++) head[x, y, Middle + z] = jaw ? 'f' : '1';
 
-                var lock_ = (char)hair.Dots[row * hair.Width + i];
-                if (lock_ is not ('\0' or 'k')) head[i, y, Middle - n] = lock_;
+                var lock_ = Dot(hair, i, up);
+                if (lock_ is not ('\0' or 'k')) head[x, y, Middle - n] = lock_;
                 else if (up > 0)
                 {
-                    var (v, w) = (face.PivotY - up, i - hair.PivotX + face.PivotX);
-                    var skin = (uint)v < face.Height && (uint)w < face.Width ? (char)face.Dots[v * face.Width + w] : '\0';
-                    head[i, y, Middle - n] = '\0';
-                    if (skin is 'f' or 'F') head[i, y, Middle - n + 1] = skin;
+                    head[x, y, Middle - n] = '\0';
+                    if (Dot(face, i, up) is 'f' or 'F') head[x, y, Middle - n + 1] = Dot(face, i, up);
                 }
             }
         }
         return head;
+
+        // Both drawings are measured from the chin.
+        static char Dot(Cel cel, int x, int up)
+        {
+            var (u, v) = (x + cel.PivotX, cel.PivotY - up);
+            return (uint)u < cel.Width && (uint)v < cel.Height ? (char)cel.Dots[v * cel.Width + u] : '\0';
+        }
+
+        // What a row holds between its outlines
+        static (int, int) Span(Cel cel, int up)
+        {
+            var (a, b) = (-cel.PivotX, cel.Width - cel.PivotX);
+            while (a < b && Dot(cel, a, up) is '\0' or 'k') a++;
+            while (b > a && Dot(cel, b - 1, up) is '\0' or 'k') b--;
+            return (a, b);
+        }
     }
 
     // Narrow shoulders, wide hem

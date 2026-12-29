@@ -19,6 +19,7 @@ sealed class Witch
     public float Hat;               // lifts the hat
     public bool Bare;               // no hat
     public bool ArmsBehind;
+    public bool ArmsBelow;          // the head comes down over them in a bow
     public bool Rear;               // turns her back to the camera
     public char Voice;              // sings along with another part
 
@@ -38,9 +39,10 @@ sealed class Witch
         Leg(g, P(At(3, 9)), P(RightFoot), dye, Knee);
         if (Rear) Arms(g, x, y, dye);
         g.Cel(Rear ? "body.rear" : "body", x, y, dye);
+        if (ArmsBelow) Arms(g, x, y, dye);
         if (Rear) Behind(g, x + Head.x, y + Head.y, dye);
         else Front(s, x + Head.x, y + Head.y, dye);
-        if (!ArmsBehind && !Rear) Arms(g, x, y, dye);
+        if (!ArmsBehind && !ArmsBelow && !Rear) Arms(g, x, y, dye);
     }
 
     public void DrawHead(Stage s, float x, float y)

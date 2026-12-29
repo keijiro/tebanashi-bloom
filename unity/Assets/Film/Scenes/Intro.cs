@@ -21,22 +21,23 @@ static class Intro
             {
                 var last = bar == 3 && i > 3;
                 var onset = last ? 14.5f + new[] { 0, .28f, .5f, .78f }[i - 4] : bar * 4 + rattle[i];
-                Sing(g, last ? i % 2 == 0 ? "ぱ" : "ら" : i % 4 == 3 ? "や" : "ぱ", b - onset, bar * 8 + i);
+                Sing(g, last ? i % 2 == 1 : i % 4 == 3, b - onset, bar * 8 + i);
             }
-        Sing(g, "ぱ", b - 15.5f, 40);
-        Sing(g, "ら", b - 15.78f, 41);
+        Sing(g, false, b - 15.5f, 40);
+        Sing(g, true, b - 15.78f, 41);
 
         g.Dye(g.Dress("lcd"));
         g.Veil('L', 1 - Ramp(-1.2f, -.2f, b));
     }
 
-    static void Sing(Canvas g, string syllable, float t, int seed)
+    // One note to a syllable. The last of each phrase is a pair.
+    static void Sing(Canvas g, bool pair, float t, int seed)
     {
         if (t <= 0 || t > 2.4f) return;
         var side = seed % 2 * 2 - 1;
         var x = 96 + side * (8 + 34 * Chance(seed)) * Out(0, 1.8f, t);
         var y = 52 - (18 + 22 * Chance(seed, 1)) * Out(0, 1.2f, t) + 2 * Wave(t);
-        if (t < 2 || t * 16 % 2 < 1) g.Print(syllable, x, y - 6, 'k', "w", true);
+        if (t < 2 || t * 16 % 2 < 1) g.Cel(pair ? "note.pair" : "note.big", x, y, new Costume("kw", "wk"));
     }
 
     // Everything is where it will be needed when the door gives way.
@@ -107,8 +108,6 @@ static class Intro
             g.Box(x + 7, 32, 30, 26, 'm');
             g.Box(x + 7, 72, 30, 26, 'm');
             g.Ball(x + 7, 66, 2, 'y');
-            g.Box(x + 4, 42, 36, 16, 'W');
-            g.Print("ほうき", x + 22, 44, 'k', "");
             for (var i = 0; i < 4; i++)
                 if (knock > .2f) Sparkle(g, x + (i % 2 == 0 ? -4 : 48), 34 + i * 18, 1 - knock, 'k');
         }

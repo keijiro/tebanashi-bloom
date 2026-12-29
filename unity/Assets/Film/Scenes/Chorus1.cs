@@ -61,34 +61,60 @@ static class Chorus1
         Lettering.Hook(g, b, 120, 108, 2, "kw", 'y', 'p');
     }
 
-    // 両手が 空いた. More of them than expected.
+    // 両手が 空いた. Where the hands have been, there are rainbows.
     public static void Hands(Stage s, float b)
     {
         var g = s.Canvas;
-        var fan = Pop(1.5f, 2.1f, b);
-        g.Rays(120, 74, -b * .08f, 10, b < 1.5f ? 'o' : 'y', b < 1.5f ? 'y' : 'Y');
-        if (b > 1.5f) Props.Burst(g, 120, 74, (b - 1.5f) * .7f, 130, 'w', 20, 3);
+        var open = b - 1.5f;
+        g.Rays(120, 74, -b * .08f, 10, open < 0 ? 'o' : 'y', open < 0 ? 'y' : 'Y');
+        Props.Burst(g, 120, 74, open * .7f, 130, 'w', 20, 3);
 
+        // Off the stick, around and over the hat, then a wave to the crowd
+        const float Reach = 27, Low = 1.95f, Top = .12f;
+        var middle = At(120, 84 - 4 * Hop(b));
+        var swing = Mathf.Lerp(Low, Top, Out(.1f, .6f, open));
+        var angle = Mathf.LerpUnclamped(swing, 1, Pop(.65f, 1.15f, open));
+        var wave = .16f * Wave(b) * Ramp(1, 1.4f, open);
+        if (open > .1f) Rainbow(g, middle, Reach * 2 + 9, swing > Top + .02f ? swing : 0, Low);
+
+        Vector2 Hand(int side)
+        {
+            var a = angle - side * wave;
+            return Vector2.Lerp(At(side * 8, 9), At(side * Mathf.Sin(a), -Mathf.Cos(a)) * Reach, Ramp(0, .1f, open));
+        }
         var layer = g.Layer();
         s.Canvas = layer;
-        var dye = g.Dress("a");
-        for (var i = 4; i >= 1 && fan > 0; i--)
-            for (var side = -1; side <= 1; side += 2)
-            {
-                // One pair after another opens like a peacock's tail.
-                var a = Mathf.Lerp(2, .5f + (4 - i) * .4f, Pop(1.5f + i * .08f, 2.2f + i * .08f, b)) + .06f * Wave(b + i * .2f);
-                var hand = At(60 + side * Mathf.Sin(a) * 33, 38 - Mathf.Cos(a) * 33);
-                layer.Hose(At(60 + side * 5, 46), At(60 + side * 22, 44 - i * 3), hand, 1, (char)dye[(byte)'6']);
-                Witch.Hand(layer, hand);
-            }
         new Witch
         {
-            Eyes = b < 1.5f ? "open" : "star", Mouth = "grin", Riding = true, Hat = 4 * fan * Beat(b),
-            ArmsBehind = b < 1.5f, Left = b < 1.5f ? At(-3, 9) : At(-15, 6), Right = b < 1.5f ? At(3, 9) : At(15, 6),
-            Sag = 2 * Beat(b), Wag = 2 * Wave(b)
+            Eyes = open < 0 ? "open" : "star", Mouth = "grin", Riding = true, Hat = open < 0 ? 0 : 3 * Beat(b),
+            Left = Hand(-1), Right = Hand(1), Sag = 2 * Beat(b), Wag = 2 * Wave(b)
         }.Draw(s, 60, 42);
         s.Canvas = g;
-        g.Paste(layer.Twice(), 120, 84, 120, 80 - 4 * Hop(b));
+        g.Paste(layer.Twice(), 120, 84, middle.x, middle.y);
+
+        for (var i = 0; i < 8 && open > .65f; i++)
+        {
+            // Nothing in either of them
+            var palm = middle + Hand(i % 2 * 2 - 1) * 2;
+            var a = i * 1.7f;
+            Sparkle(g, palm.x + 17 * Mathf.Cos(a), palm.y + 15 * Mathf.Sin(a), Mathf.Repeat(open * 1.2f - i * .125f, 1), "wp"[i / 4]);
+        }
+    }
+
+    // From the stick on both sides up to where the hands have got to
+    static void Rainbow(Canvas g, Vector2 center, float radius, float high, float low)
+    {
+        const string Inks = "kroyGsvk";
+        const int Band = 3;
+        for (var y = 0; y < g.Height; y++)
+            for (var x = 0; x < g.Width; x++)
+            {
+                var d = At(x, y) - center;
+                var depth = radius - d.magnitude;
+                var a = Mathf.Atan2(Mathf.Abs(d.x), -d.y);
+                if (depth > -1 && depth < (Inks.Length - 2) * Band + 1 && a >= high && a <= low)
+                    g.Dot(x, y, Inks[Mathf.FloorToInt(depth / Band) + 1]);
+            }
     }
 
     // アイスも 持てる
@@ -305,9 +331,6 @@ static class Chorus1
             var t = Out(i * .3f, 1.2f + i * .3f, b);
             var ha = laugh ? 4 * Hop(b * 4 + i * .3f) : 0;
             var (x, y) = (Mathf.Lerp(290, new[] { 196, 150, 210 }[i], t), new[] { 34, 74, 104 }[i] - ha);
-            // A tail of wind behind each face
-            g.Hose(At(x + 8, y + 4), At(x + 44, y + 12 + 5 * Wave(b * .5f + i)), At(x + 80, y - 4), 6 - i % 2, 'w');
-            g.Rect(x + 6, y + 1, 40, 6, 'w');
             g.Cel("gust", x, y);
         }
         for (var i = 0; i < 2; i++)

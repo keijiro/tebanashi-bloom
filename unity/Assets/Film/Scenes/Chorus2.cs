@@ -431,7 +431,6 @@ static class Chorus2
         var layer = g.Layer();
         layer.Cel("gust", 60, 34);
         var ha = laugh ? 5 * Hop(b * 4) : 0;
-        g.Hose(At(190, 96), At(240, 100 + 8 * Wave(b * .5f)), At(280, 60), 26, 'w');
         g.Paste(layer.Twice().Twice(), 240, 136, Mathf.Lerp(330, 174, Out(0, 1.2f, b)), 74 - ha, 1.1f, 1.1f, .05f * Wave(b * .5f));
         for (var i = 0; i < 8; i++)
         {

@@ -22,8 +22,6 @@ static class Verse1
         g.Rect(185, 84, 60, 9, 'G');
 
         g.Box(12, 32, 150, 7, 'c');
-        g.Box(58, 10, 54, 18, 'W');
-        g.Print("ほうき", 85, 13, 'k', "");
 
         for (var i = 0; i < 5; i++)
         {
@@ -291,20 +289,12 @@ static class Verse1
 
         for (var i = 0; i < 4; i++)
         {
-            // The price tag comes off with a snip.
+            // Straight out of the box, one pair after another
             var x = i * 60;
-            var snip = b - 4 - i * .5f;
-            var (tx, ty) = (x + 32f, 62f);
-            if (snip > 0) (tx, ty) = (tx + snip * 6, ty - 26 * snip + 70 * snip * snip);
-            else g.Line(At(x + 36, 46), At(tx, ty), 'k');
-            var hang = snip > 0 ? snip * 5 : .25f * Wave(b * .5f + i * .2f) + .3f;
-            var tag = g.Layer(4);
-            tag.Box(112, 60, 17, 13, 'w');
-            tag.Print("新", 120, 60, 'r', "");
-            g.Paste(tag, 113, 62, tx, ty, 1, 1, hang);
-            Sparkle(g, x + 42, 48, snip, 'w');
-            Sparkle(g, x + 14, 70, snip - .3f, 'w');
-            Sparkle(g, x + 34, 92, snip - .6f, 'w');
+            var gleam = b - 4 - i * .5f;
+            Sparkle(g, x + 42, 48, gleam, 'w');
+            Sparkle(g, x + 14, 70, gleam - .3f, 'w');
+            Sparkle(g, x + 34, 92, gleam - .6f, 'w');
         }
     }
 
@@ -328,11 +318,11 @@ static class Verse1
             var gap = 7 * Mathf.Abs(Wave((b - 6.5f) * 1));
             new Witch
             {
-                Who = "badc"[i], Voice = 'a', Riding = true, Hat = -2 * bow + 4 * Hit(b, .15f, 6.5f, 7),
-                Head = At(0, 9 * bow), Look = At(away > 0 ? 2 : 0, 3 * bow),
+                Who = "badc"[i], Voice = 'a', Riding = true, Hat = -5 * bow + 4 * Hit(b, .15f, 6.5f, 7),
+                Head = At(0, 5 * bow), Look = At(away > 0 ? 2 : 0, bow), ArmsBelow = b < 4,
                 Eyes = bow > .4f ? "shut" : claps ? "happy" : "open",
-                Left = claps ? At(-3 - gap, 0) : wave ? At(-15, -10) : At(-9, 9 + 3 * bow),
-                Right = claps ? At(3 + gap, 0) : wave ? At(15 + 3 * Wave(b * 2), -13) : At(9, 9 + 3 * bow),
+                Left = claps ? At(-3 - gap, 0) : wave ? At(-15, -10) : At(-9 + 6 * bow, 9 + 4 * bow),
+                Right = claps ? At(3 + gap, 0) : wave ? At(15 + 3 * Wave(b * 2), -13) : At(9 - 6 * bow, 9 + 4 * bow),
                 LeftFoot = At(-4 - 9 * away, 20), RightFoot = At(4 - 9 * away, 20),
                 Wag = 2 * Wave(b), Sag = Beat(b)
             }.Draw(s, x, 74 + 3 * Wave(b * .5f + i * .2f));

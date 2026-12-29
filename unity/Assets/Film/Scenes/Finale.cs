@@ -426,7 +426,6 @@ static class Finale
             var p = center + Quaternion.Euler(0, a, 0) * V(0, 1.4f * Wave(b * .25f + i * .33f) + (i % 2) * 3.2f - 1.4f - duck, -9.5f);
             var gust = w.Model("gust", () => Sculptor.Turn(w.Art["gust"], .7f, 2.4f, 'w'));
             w.Put(gust, To(p).Yaw(-20 + 14 * b + 34 * Wave(b * .25f + i * .29f)).Roll(10 * Wave(b + i * .2f)).Size(World.Dot * 1.6f * (1 + .10f * ha), World.Dot * 1.6f * (1 - .12f * ha), World.Dot * 1.6f));
-            Toys.Ribbon(w, t => center + Quaternion.Euler(0, i * 60 + t * 44, 0) * V(0, 1.4f * Wave(t * .25f + i * .33f) + (i % 2) * 3.2f - 1.4f + .5f * Mathf.Sin(t * 9 + i), -9.5f), b - .32f, 1.1f, 'w', .34f, 26);
         }
         for (var i = 0; i < 4; i++)
         {

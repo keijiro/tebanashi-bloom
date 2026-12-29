@@ -16,7 +16,7 @@ static class Bridge
         Stars(g, b, 90, 0, 135);
     }
 
-    // 街の 明かり 金平糖
+    // 街の 明かり こんぺいとう
     public static void Lights(Stage s, float b)
     {
         var g = s.Canvas;
