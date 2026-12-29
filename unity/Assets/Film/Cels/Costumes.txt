@@ -1,0 +1,25 @@
+# Name, the color keys to replace, and their replacements.
+# Slots: iris, hair, hair shade, hat, hat shade, ribbon, dress, dress shade,
+# two sock stripes and the light on the hair.
+a 0123456789H vyovKpvKrwY
+b 0123456789H tputmMtnmwP
+c 0123456789H nbnocWocnwS
+d 0123456789H gVvgtyGgpPe
+elder.a 0123456789H nEKvKpKnWEe
+elder.b 0123456789H nweunyunYow
+elder.c 0123456789H nSsnktnkSbw
+
+# One step darker, for a room with the lamp out.
+dusk KnbsStmMgGyYorpPvVucCfFwWeE knnbsKtmtgCycuvVKvKKcCceeEK
+
+# One step lighter, for anything in a beam.
+glow kKnbstmgGcCuroypvVEefFSMYPW nvbsSmMGYCfrpyYPVPewWfwwwww
+
+# Screen prints, four inks each, sorted like the greens below.
+print.a kKnubtvgcrEsmGopyCFVSMYPfwWe kuuurrrrrrrpppppppppYYYYYYYp
+print.b kKnubtvgcrEsmGopyCFVSMYPfwWe knnnbbbbbbbsssssssssMMMMMMMs
+print.c kKnubtvgcrEsmGopyCFVSMYPfwWe kKKKvvvvvvvVVVVVVVVVPPPPPPPV
+print.d kKnubtvgcrEsmGopyCFVSMYPfwWe kccctttttttmmmmmmmmmyyyyyyym
+
+# Everything the radio days can show.
+lcd kKnubtvgcrEsmGopyCFVSMYPfwWe AAAABBBBBBBDDDDDDDDDLLLLLLLD

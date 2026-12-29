@@ -1,0 +1,35 @@
+# One letter per color. Digits are left to the costumes.
+k 23183f ink
+K 45307d dusk
+n 2a2d78 night
+b 3d63e2 blue
+s 45bdf5 sky
+S b4ebff haze
+t 0f8f93 teal
+m 4fd3ab mint
+M c9f8df foam
+g 2f9e57 leaf
+G a4df58 lime
+y ffcf38 yolk
+Y fff0ab butter
+o ff8f35 orange
+r ef3c55 cherry
+p ff6dab pink
+P ffc4dd blush
+v 7d43cc violet
+V c5a0f7 lilac
+u 8f2a70 plum
+c 7b442f cocoa
+C cf8d54 caramel
+f ffdbbb skin
+F f6a986 shade
+w ffffff white
+W fdf4e4 paper
+e d3cdea cloud
+E 9389ba slate
+
+# The four greens of the radio days, dark to light.
+A 1f3d2c lcd
+B 3e7345 lcd
+D 8db84a lcd
+L d3e58a lcd

@@ -1,0 +1,234 @@
+# The great witches. Slots as in Apprentice.txt. The heads hang from the
+# middle of the chin and are a third larger than an apprentice's.
+
+[elder.face 15 22]
+......kkkkkkkkkkkkkkkkkk......
+....kkffffffffffffffffffkk....
+...kffffffffffffffffffffffk...
+..kffffffffffffffffffffffffk..
+..kffffffffffffffffffffffffk..
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kffffffffffffffffffffffffffk.
+.kfffffffffffffffffffffffffFk.
+.kfffffffffffffffffffffffffFk.
+.kFfffffffffffffffffffffffFFk.
+..kFfffffffffffffffffffffFFk..
+..kFFFffffffffffffffffffFFFk..
+...kFFFFFffffffffffffFFFFFk...
+....kkFFFFFFFFFFFFFFFFFFkk....
+......kkkkkkkkkkkkkkkkkk......
+
+# The tip has given up.
+[elder.hat 22 42]
+..............kkkkkkkk......................
+............kk33333333kkk...................
+...........k3333333333333kk.................
+..........k3333333333333333kkk..............
+..........k3333333333333333344kk............
+.........k33333333333333334444444k..........
+.........k333333333333334444444444k.........
+........k3333333333333334kkkkk44444k........
+........k3333333333333334k....k4444k........
+........k3333333333333334k.....k444k........
+.......k33333333333333334k.....k444k........
+.......k333333333333333334k.....kyk.........
+.......k333333333333333334k....kyyyk........
+......k5555555555555555555k....kyoyk........
+......k55555555555555555555k....kkk.........
+.....kk55555555555555555555kkkkkkk..........
+..kkk3355555555555555555555333333333kkk.....
+.k3333333333333333333333333333333333333kk...
+k333333333333333333333333333333333333333344k
+k33333333333333333333333333333333333333344k.
+.k333333333333333333333333333333333333444k..
+..kk4444444444444444444444444444444444kk....
+....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk......
+
+# Side curtains and a bun.
+[elder.a.hair 18 22]
+......kkkkkkkkkkkkkkkkkkkkkkkk......
+....kk111111111111111111111111kk....
+...k1111111111111111111111111111k...
+..k11111111HHHH1111111111111111111k.
+..k1111111111111111111111111111111k.
+..k1112222222222222222222222221111k.
+..k11k..........................k11k
+..k11k..........................k11k
+..k12k..........................k12k
+..k12k..........................k12k
+..k12k..........................k12k
+..k12k..........................k12k
+..k12k..........................k12k
+..k12k..........................k12k
+..k12k..........................k12k
+...k2k..........................k2k.
+....k............................k..
+
+# Curls like a rain cloud.
+[elder.b.hair 21 22]
+.........kkkkkkkkkkkkkkkkkkkkkkkk.........
+.......kk111111111111111111111111kk.......
+......k1111HHH1111HHH1111HHH1111111k......
+....kk11111111111111111111111111111kkk....
+...k1111112222111122221111222211111111k...
+..k111111k....2222....2222....2k1111111k..
+.k1H1111k.......................k11H1111k.
+.k1111112k.....................k111111112k
+..k11112k.......................k1111112k.
+.k111111k.......................k11111111k
+k1HH1112k.......................k1HH11112k
+k11111122k.....................k1111111122
+.k1111222k.....................k111111222k
+..k11111k.......................k1111111k.
+.k1H11111k.....................k1H1111112k
+.k1111112k.....................k11111111k.
+..k111222k.....................kk1111222k.
+...kkkkkk........................kkkkkkk..
+
+# Down to the floor.
+[elder.c.hair 18 22]
+......kkkkkkkkkkkkkkkkkkkkkkkk......
+....kk111111111111111111111111kk....
+...k1111111111111111111111111111k...
+..k111HHHHHHHHHHHHHHHHHHHHHH11111k..
+..k111111111111111111111111111111k..
+..k11111111111kk11111111kk1111111k..
+.k1111122222kk..k22222kk..k2211111k.
+.k11112kkkkk.....kkkkk.....kkk1111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k1112k.......................k111k.
+.k11112k.....................k1111k.
+.k11112k.....................k1111k.
+.k111112k...................k11111k.
+.k1111122k.................k111112k.
+.k1111112k.................k111112k.
+.k1111112k.................k111112k.
+.k1111122k.................k111122k.
+.k1111122k.................k111122k.
+.k1111122k.................k111122k.
+..k111222k.................k11222k..
+..k11222k...................k1222k..
+...kkkkk.....................kkkk...
+
+[elder.a.nose 3 12]
+..kkk..
+.kfffk.
+kffffFk
+kfffFFk
+.kffFk.
+.kfFFk.
+..kFk..
+...k...
+
+[elder.b.nose 3 12]
+..kkk..
+.kffFk.
+kfwffFk
+kffffFk
+.kFFFk.
+..kkk..
+
+[elder.c.nose 4 12]
+..kkkk..
+.kffffk.
+kfwfffFk
+kffffFFk
+.kFFFFk.
+..kkkk..
+
+[elder.eyes.sad 10 16]
+......kk....kk......
+..kkkk........kkkk..
+kk.kwkk......kkwk.kk
+...kkkk......kkkk...
+....kk........kk....
+..FF............FF..
+
+[elder.eyes.shut 10 16]
+....................
+..kkkk........kkkk..
+.k..............k.k.
+....................
+...FF..........FF...
+
+[elder.eyes.open 10 17]
+...kkkk......kkkk...
+..kwwwwk....kwwwwk..
+..kwkkwk....kwkkwk..
+..kwkkwk....kwkkwk..
+...kkkk......kkkk...
+...FF..........FF...
+
+[elder.eyes.look 10 17]
+...kkkk......kkkk...
+..kwwwwk....kwwwwk..
+..kwwkkk....kwwkkk..
+..kwwkkk....kwwkkk..
+...kkkk......kkkk...
+...FF..........FF...
+
+[elder.eyes.happy 10 17]
+...kk..........kk...
+..k..k........k..k..
+.k....k......k....k.
+....................
+...pp..........pp...
+..pppp........pppp..
+
+[elder.eyes.wide 10 16]
+..kkkkk......kkkkk..
+.kwwwwwk....kwwwwwk.
+.kwwkwwk....kwwkwwk.
+.kwkkkwk....kwkkkwk.
+.kwwkwwk....kwwkwwk.
+.kwwwwwk....kwwwwwk.
+..kkkkk......kkkkk..
+
+[elder.glasses 12 18]
+..kkkkkkk......kkkkkkk..
+.k.......k....k.......k.
+k.........kkkk.........k
+k.........k..k.........k
+k.........k..k.........k
+k.........k..k.........k
+.k.......k....k.......k.
+..kkkkkkk......kkkkkkk..
+
+[elder.mouth.sad 4 5]
+..kkkk..
+.k....k.
+k......k
+
+[elder.mouth.sigh 3 5]
+..kk..
+.kuuk.
+.kuuk.
+..kk..
+
+[elder.mouth.smile 5 5]
+k........k
+.kk....kk.
+...kkkk...
+
+[elder.mouth.ah 4 5]
+.kkkkkk.
+kuuuuuuk
+.kuppuk.
+..kkkk..
