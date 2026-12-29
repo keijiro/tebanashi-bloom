@@ -334,7 +334,8 @@ static class Ending
         var x = Mathf.Lerp(-30, 280, Ramp(2.6f, 6.6f, b));
         g.Cel("broom", x, 126 + 2 * Wave(b * .5f));
         g.Cel("cat.sit", x + 22, 124 + 2 * Wave(b * .5f));
-        g.Veil('k', Ramp(7.2f, 8.2f, b));
+        // The song file ends at 7.46. Be dark by then.
+        g.Veil('k', Ramp(6.2f, 7.2f, b));
     }
 }
 
