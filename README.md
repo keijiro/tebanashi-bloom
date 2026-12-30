@@ -1,5 +1,7 @@
 # 手ばなしブルーム — Tebanashi Bloom
 
+**[▶ YouTube で MV を見る](https://www.youtube.com/watch?v=jIcEqTLAcaY)**
+
 魔女の街で、ほうきがひとりでに飛ぶようになった。
 大魔女たちはソファに沈んでため息をつき、見習いたちは「両手が空いた」と手を叩いて飛んでいく。
 そんな歌を、ドット絵のキャラクターアニメーションで見せるミュージックビデオです（4 分 4 秒）。
@@ -21,20 +23,24 @@
 
 ## 制作環境
 
-2026 年 12 月 29 日の制作を、Claude Code の 3 セッションと Codex の 1 セッションから振り返ります。
-各工程の冒頭に、実際に入力したプロンプトを折りたたんで載せました。制作上の判断は、セッション中の報告と実際のコード、書き出した音源や映像を照らし合わせてまとめています。
-
-| 工程 | エージェント | モデル | 主なツール・ライブラリ |
-| --- | --- | --- | --- |
-| [作詞・作曲・編曲](#楽曲制作) | Claude Code | Claude Opus 5.6 | Python、[agentic-music-studio](https://github.com/keijiro/agentic-music-studio)、VOICEVOX、SpessaSynth、GeneralUser GS |
-| [音響調整](#音色と歌い方の仕上げ) | Codex | GPT-6.3 Astra | NumPy、SciPy、SoundFile、pyloudnorm、FFmpeg |
-| [映像制作](#映像制作)・[修正](#フィードバックと修正) | Claude Code | Claude Opus 5.6 | Unity 6000.7.1f1、URP 17.7.0、C#、HLSL、FFmpeg |
+| 工程 | エージェント | モデル | エフォート | 主なツール・ライブラリ |
+| --- | --- | --- | --- | --- |
+| [作詞・作曲・編曲](#楽曲制作) | Claude Code | Claude Opus 5.6 | `xhigh` | Python、[Agentic Music Studio](https://github.com/keijiro/agentic-music-studio)、VOICEVOX、SpessaSynth、GeneralUser GS |
+| [音響調整](#音色と歌い方の仕上げ) | Codex | GPT-6.3 Astra | `xhigh` | NumPy、SciPy、SoundFile、pyloudnorm、FFmpeg |
+| [映像制作](#映像制作) | Claude Code | Claude Opus 5.6 | `max` | Unity 6000.7.1f1、URP 17.7.0、C#、HLSL、FFmpeg |
+| [映像修正・再出力](#フィードバックと修正) | Claude Code | Claude Opus 5.6 | `xhigh` | Unity 6000.7.1f1、C#、FFmpeg |
 
 制作の大半を担当した [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) は
 テキストと画像を入力できますが、音声を直接聴くことはできません。そこで、音響の仕上げには
 音声入力にも対応する [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) を選びました。
 ただし今回の Codex セッションでは、モデルが音を聴いて評価するところまでは行っていません。
 調整の判断に使ったのは、書き出した音源の波形、周波数分布、音量などの測定結果です。
+
+## 過去の実験
+
+- [Agentic Music Studio](https://github.com/keijiro/agentic-music-studio) — GS 音源と VOICEVOX CORE を使用した実験的な音楽制作環境です。
+- [息のゆくえ](https://github.com/keijiro/where-the-breath-goes) — Agentic Music Studio を使用した最初の実験プロジェクトです。
+- [月曳き](https://github.com/keijiro/tsukihiki) — ふたつ目の実験プロジェクトです。
 
 ## 楽曲制作
 
